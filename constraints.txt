@@ -1,0 +1,8 @@
+# constraints.txt — pip constraint file
+# Forces minimum versions to prevent pip from backtracking
+# to old packages with Windows-incompatible build deps.
+# Usage: pip install -r requirements.txt -c constraints.txt
+
+uvicorn>=0.20.0
+starlette>=0.20.0
+anyio>=3.6.0

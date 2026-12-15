@@ -1,0 +1,211 @@
+/* CountryPicker.css */
+.cp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: cp-fade-in 0.2s ease;
+}
+
+@keyframes cp-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.cp-modal {
+  background: #1a1d2e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+  animation: cp-slide-up 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cp-slide-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.cp-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cp-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+}
+
+.cp-sub {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  margin: 0;
+}
+
+.cp-close {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: rgba(255,255,255,0.6);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.cp-close:hover {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+.cp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px 0;
+}
+
+.cp-btn-text {
+  background: none;
+  border: none;
+  color: #7c6fff;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 0;
+  font-weight: 600;
+}
+.cp-btn-text:hover { text-decoration: underline; }
+
+.cp-divider { color: rgba(255,255,255,0.2); font-size: 0.8rem; }
+
+.cp-selected-count {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.cp-section-label {
+  padding: 12px 24px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+.cp-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 24px 8px;
+  overflow-y: auto;
+}
+
+.cp-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.18s;
+  color: rgba(255,255,255,0.7);
+  text-align: left;
+}
+
+.cp-chip:hover {
+  background: rgba(124, 111, 255, 0.15);
+  border-color: rgba(124, 111, 255, 0.4);
+  color: #fff;
+}
+
+.cp-chip--on {
+  background: rgba(124, 111, 255, 0.2);
+  border-color: #7c6fff;
+  color: #fff;
+}
+
+.cp-emoji { font-size: 1.1rem; }
+
+.cp-cname {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.cp-airports {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+}
+.cp-chip--on .cp-airports { color: rgba(255,255,255,0.6); }
+
+.cp-loading {
+  padding: 40px 24px;
+  text-align: center;
+  color: rgba(255,255,255,0.4);
+}
+
+.cp-footer {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  background: rgba(0,0,0,0.2);
+}
+
+.cp-btn-cancel {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6);
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.cp-btn-cancel:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.cp-btn-confirm {
+  flex: 2;
+  background: linear-gradient(135deg, #7c6fff, #4f46e5);
+  border: none;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(124, 111, 255, 0.35);
+}
+.cp-btn-confirm:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(124, 111, 255, 0.5);
+}
+.cp-btn-confirm:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
